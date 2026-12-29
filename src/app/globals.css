@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Restrained International Palette: Crisp White / Warm Neutral / Charcoal Slate + Focused Purple Accent */
+  --color-deep-purple: #1F242D;      /* Rebalanced to crisp international charcoal-slate for headings/bars */
+  --color-brand-purple: #54205F;     /* Signature Purple Eduhive accent (used sparingly!) */
+  --color-royal-purple: #6A327A;     /* Subtle secondary hover/accent */
+  --color-plum-ink: #1F242D;         /* Primary legible dark ink */
+  --color-muted-ink: #555E6B;        /* Crisp neutral slate body ink */
+  --color-soft-lavender: #F2EFF5;    /* Ultra-subtle whisper tint for small badges */
+  --color-pale-lavender: #F7F7F5;    /* Neutral warm off-white surface */
+  --color-warm-cream: #FAF9F7;
+  --color-soft-sand: #F2F1EE;
+  --color-botanical-green: #246458;  /* Calm international sage-teal secondary */
+  --color-sage-mist: #ECF4F2;
+  --color-crest-gold: #FAB123;
+  --color-warm-amber: #FAB123;
+  --color-border-soft: #E5E7EB;
+
+  /* Eduvalt Typography: Lexend Deca (Display) + Hind (Body) */
+  --font-serif: var(--font-lexend-deca), "system-ui", sans-serif;
+  --font-sans: var(--font-hind), "system-ui", sans-serif;
+
+  /* Clean International Elevation */
+  --shadow-card: 0 8px 26px -12px rgba(24, 30, 38, 0.09);
+  --shadow-card-hover: 0 20px 42px -16px rgba(24, 30, 38, 0.14);
+  --shadow-header: 0 8px 24px -14px rgba(24, 30, 38, 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #FFFFFF;
+  color: #1F242D;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #FFFFFF;
+  color: #1F242D;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  letter-spacing: -0.025em;
+}
+
+/* Airy, Neutral International Gradient Surfaces */
+.bg-edu-hero {
+  background: linear-gradient(100deg, #FFFFFF 0%, #FAF9F7 56%, #F3F2EE 100%);
+}
+
+.bg-edu-band {
+  background: linear-gradient(180deg, #F8F8F6 0%, #F3F4F6 100%);
+}
+
+.bg-edu-cta {
+  background: linear-gradient(115deg, #21574D 0%, #286B5E 60%, #1E4E45 100%);
+}
+
+.bg-edu-promo-left {
+  background: linear-gradient(135deg, #222731 0%, #2E3542 100%);
+}
+
+.bg-edu-promo-right {
+  background: linear-gradient(135deg, #1E5D50 0%, #287565 100%);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid #54205F;
+  outline-offset: 2px;
+}
+
+@keyframes softRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-soft-rise {
+  animation: softRise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Playful bouncing amber ball gliding across the hero headline word */
+@keyframes ballTrackX {
+  0% {
+    left: 2%;
+  }
+  50% {
+    left: 91%;
+  }
+  100% {
+    left: 2%;
+  }
+}
+
+@keyframes ballBounceY {
+  0%, 100% {
+    transform: translateY(0) scaleX(1.18) scaleY(0.82);
+    animation-timing-function: cubic-bezier(0.2, 0.72, 0.35, 1);
+  }
+  50% {
+    transform: translateY(-22px) scaleX(0.92) scaleY(1.08);
+    animation-timing-function: cubic-bezier(0.65, 0, 0.8, 0.3);
+  }
+}
+
+@keyframes ballShadowPulse {
+  0%, 100% {
+    transform: scaleX(1.15);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scaleX(0.45);
+    opacity: 0.1;
+  }
+}
+
+.hero-ball-track {
+  position: absolute;
+  top: -12px;
+  left: 2%;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  animation: ballTrackX 5s linear infinite !important;
+  will-change: left;
+}
+
+.hero-ball-sphere {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 32% 30%, #FFE694 0%, #FAB123 55%, #D48400 100%);
+  box-shadow: 0 3px 8px rgba(212, 132, 0, 0.42);
+  transform-origin: center bottom;
+  animation: ballBounceY 0.625s infinite !important;
+  will-change: transform;
+}
+
+.hero-ball-shadow {
+  display: block;
+  width: 12px;
+  height: 3px;
+  margin: 1px auto 0;
+  border-radius: 9999px;
+  background: rgba(31, 36, 45, 0.38);
+  filter: blur(0.6px);
+  animation: ballShadowPulse 0.625s infinite !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-soft-rise,
+  .reveal-item {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Clean Brochure Print Stylesheet for Course Detail Pages */
+@media print {
+  header,
+  footer,
+  .print-hidden,
+  #course-enquiry,
+  [aria-label="Enquire on WhatsApp"] {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  section {
+    padding-top: 12pt !important;
+    padding-bottom: 12pt !important;
+    background: #FFFFFF !important;
+  }
+  .shadow-sm,
+  .shadow-md,
+  .shadow-lg,
+  .shadow-xl {
+    box-shadow: none !important;
+  }
+}

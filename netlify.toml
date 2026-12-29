@@ -1,0 +1,7 @@
+# Netlify deployment configuration (optional; works seamlessly on Vercel too)
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
